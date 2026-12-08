@@ -1,1 +1,88 @@
-
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVerse AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:22px;background:#151d35;text-align:center}
+header h1{color:#7cdbff;margin:5px}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;background:#111a30;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{text-align:center;padding:40px 15px;background:linear-gradient(135deg,#243d78,#542c83);border-radius:18px}
+.hero h2{font-size:30px}
+button{background:#6c63ff;color:white;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer}
+.card{background:#17213a;padding:20px;border-radius:15px;margin:16px 0}
+select,input{padding:12px;border-radius:8px;border:1px solid #53617d;background:#10182b;color:white;width:100%;margin:8px 0}
+h2{color:#83dfff}
+#answer{line-height:1.8}
+footer{text-align:center;padding:25px;color:#aab5ca}
+</style>
+</head>
+<body>
+<header>
+<h1>🚀 StudyVerse AI</h1>
+<p>உங்கள் அறிவுப் பயணத்தின் புதிய உலகம்!</p>
+</header>
+<nav>
+<a href="#home">முகப்பு</a>
+<a href="#learn">கற்றல்</a>
+<a href="#quiz">வினாடி வினா</a>
+<a href="#tutor">AI Tutor</a>
+</nav>
+<main>
+<section class="hero" id="home">
+<h2>வணக்கம் மாணவர்களே! 👋</h2>
+<p>Classes 6–12 மாணவர்களுக்கான ஸ்மார்ட் கற்றல் தளம்.</p>
+<button onclick="document.getElementById('learn').scrollIntoView()">கற்கத் தொடங்கு</button>
+</section>
+<section class="card" id="learn">
+<h2>📚 உங்கள் வகுப்பைத் தேர்ந்தெடுங்கள்</h2>
+<select id="class">
+<option>Class 6</option><option>Class 7</option>
+<option>Class 8</option><option>Class 9</option>
+<option>Class 10</option><option>Class 11</option>
+<option>Class 12</option>
+</select>
+<select id="subject">
+<option>கணிதம்</option><option>அறிவியல்</option>
+<option>ஆங்கிலம்</option><option>தமிழ்</option>
+<option>சமூக அறிவியல்</option>
+</select>
+<p id="selection">உங்கள் பாடத்தைத் தேர்ந்தெடுங்கள்.</p>
+<button onclick="document.getElementById('selection').innerText=document.getElementById('class').value+' - '+document.getElementById('subject').value+' தேர்வு செய்யப்பட்டது!'">தொடங்கு</button>
+</section>
+<section class="card" id="quiz">
+<h2>🧠 சிறிய வினாடி வினா</h2>
+<p>சூரிய குடும்பத்தின் மையத்தில் இருப்பது எது?</p>
+<button onclick="check('சூரியன்')">சூரியன்</button>
+<button onclick="check('சந்திரன்')">சந்திரன்</button>
+<button onclick="check('பூமி')">பூமி</button>
+<p id="result"></p>
+</section>
+<section class="card" id="tutor">
+<h2>🤖 AI Study Assistant</h2>
+<p>உங்கள் கேள்வியை இங்கே எழுதுங்கள்:</p>
+<input id="question" placeholder="உங்கள் கேள்வியை எழுதுங்கள்...">
+<button onclick="ask()">பதில் காண்க</button>
+<p id="answer">வணக்கம்! படிப்பைப் பற்றி கேள்வி கேளுங்கள்.</p>
+</section>
+</main>
+<footer>© 2026 StudyVerse AI | Learn • Explore • Grow 🌟</footer>
+<script>
+function check(a){
+document.getElementById('result').innerText=
+a==='சூரியன்'?'🎉 சரியான பதில்!':'மீண்டும் முயற்சி செய்யுங்கள்!';
+}
+function ask(){
+let q=document.getElementById('question').value.trim();
+document.getElementById('answer').innerText=q?
+'உங்கள் கேள்வி: '+q+'\n\nஇது StudyVerse AI-யின் Demo Assistant. உண்மையான AI பதில்களுக்கு AI சேவையுடன் பாதுகாப்பான Backend இணைக்க வேண்டும்.':
+'முதலில் உங்கள் கேள்வியை எழுதுங்கள்!';
+}
+</script>
+</body>
+</html>
